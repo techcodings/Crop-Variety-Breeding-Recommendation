@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Crop Variety Recommendation Engine</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.css">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-mark"></div>
+        <div class="logo-text">
+          <h1>AgroVerse · Crop Variety Engine</h1>
+          <p class="logo-subtitle">AI-assisted crop variety selection · Synthetic demo</p>
+        </div>
+      </div>
+
+     <div class="header-right">
+  <a
+    href="https://agroverse-portal.netlify.app/?feature=12"
+    class="back-link"
+    target=""
+    rel="noopener noreferrer"
+  >
+    ⬅ Back to Portal
+  </a>
+
+  <div class="pill pill-feature">
+    🌾 Feature · Variety Recommendation
+  </div>
+</div>
+
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="cropSelect">Crop Type</label>
+          <select id="cropSelect">
+            <option>rice</option>
+            <option>wheat</option>
+            <option>maize</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="locSelect">Location</label>
+          <select id="locSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="prefSelect">Preferred Varieties</label>
+          <select id="prefSelect" multiple size="3"></select>
+          <small class="hint">Use Ctrl/⌘ to select multiple</small>
+        </div>
+
+        <div class="control-group">
+          <label for="targetYield">Target Yield (t/ha)</label>
+          <input id="targetYield" type="number" min="0" step="0.1" placeholder="e.g. 5.5">
+        </div>
+
+        <div class="control-group">
+          <label for="sowDate">Sowing Date</label>
+          <input id="sowDate" type="date">
+        </div>
+
+        <fieldset class="disease-fieldset">
+          <legend>Disease Concerns</legend>
+          <div class="disease-options">
+            <label><input type="checkbox" class="disease" value="blast"> Blast</label>
+            <label><input type="checkbox" class="disease" value="blight"> Blight</label>
+            <label><input type="checkbox" class="disease" value="rust"> Rust</label>
+          </div>
+        </fieldset>
+
+        <div class="control-group">
+          <label for="soilFile">Upload Soil Test (CSV)</label>
+          <input id="soilFile" type="file" accept=".csv">
+        </div>
+
+        <button id="getRec" class="btn-primary">
+          🔍 Get Recommendations
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <div class="grid">
+        <section class="card list-card">
+          <h2>Candidate Varieties</h2>
+          <ul id="varList"></ul>
+        </section>
+
+        <section class="card chart-card">
+          <h2>Expected Yield Comparison</h2>
+          <div class="chart-wrapper">
+            <canvas id="yieldChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card chart-card">
+          <h2>Suitability Radar</h2>
+          <div class="chart-wrapper">
+            <canvas id="suitChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card rec-card">
+          <h2>Top Recommendations</h2>
+          <div id="recBox" class="empty-state">
+            Select crop &amp; location, then click “Get Recommendations”
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      Prototype · Synthetic data · Replace with real breeder datasets & soil lab uploads for production
+    </footer>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
